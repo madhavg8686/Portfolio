@@ -1,0 +1,93 @@
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* Blue and green only ever mean version 1 and version 2. Red only means failure. */
+:root{
+  --sky:#e6edf3;
+  --sheet:#f8fafc;
+  --ink:#14233b;
+  --soft:#4a5a72;
+  --rule:#b8c5d3;
+  --v1:#1d4fd7;
+  --v2:#0b7a55;
+  --bad:#c8213a;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 1.125rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+p,ul,dl,dd{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:12px;background:var(--ink);color:#fff;padding:10px 16px;z-index:5}
+
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;padding-block:24px}
+.name{font:700 1.25rem/1.2 var(--display);text-decoration:none}
+.top nav{display:flex;gap:24px}
+
+.hero{padding-block:clamp(40px,8vw,96px) clamp(36px,5vw,64px)}
+h1{font-size:clamp(2.7rem,8.4vw,6.4rem);font-weight:750;letter-spacing:-.035em;line-height:.96;max-width:11em}
+.intro{max-width:36em;margin-top:28px;font-size:1.25rem}
+
+.demo{background:var(--sheet);border-block:1px solid var(--rule);padding-block:36px 32px}
+.demo-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.demo h2{font-size:1.6rem}
+.track{position:relative;height:230px;margin-top:12px}
+.track svg{position:absolute;inset:0;width:100%;height:100%}
+.end{position:absolute;right:0;width:9.5em;line-height:1.25}
+.end b{display:block}
+.end span{font-size:1rem;color:var(--soft)}
+.end-1{top:32px;color:var(--v1)}
+.end-2{bottom:32px;color:var(--v2)}
+.demo.failing .end-2,.demo.failing .end-2 span{color:var(--bad)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;margin-top:20px;align-items:start}
+.panel>*{min-width:0}
+.say{font-size:1.25rem;min-height:3.2em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+button{font:700 1.0625rem/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;min-height:48px;padding:12px 20px;border:2px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;cursor:pointer}
+button:hover{background:#263a5c}
+button.quiet{background:transparent;color:var(--ink);font-weight:400}
+button.quiet:hover{background:var(--sky)}
+button.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+button.danger:hover{background:#fbe9ec}
+.cmd-label{color:var(--soft);font-size:1rem}
+pre{margin:8px 0 0;padding:16px 18px;background:var(--ink);color:#f1f6fb;border-radius:6px;white-space:pre-wrap;overflow-wrap:break-word;min-height:6.6em;font:400 1rem/1.6 ui-monospace,"Cascadia Code",Menlo,Consolas,monospace}
+.fine{margin-top:20px;color:var(--soft);font-size:1rem}
+
+.block{padding-top:clamp(64px,9vw,112px)}
+.block>h2,.contact h2{font-size:clamp(2rem,4.6vw,3.2rem);letter-spacing:-.025em}
+.project,.facts{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 56px}
+.project{padding-block:36px;border-bottom:1px solid var(--rule)}
+.project h3{font-size:1.65rem;letter-spacing:-.01em}
+.project h3 a{text-decoration:none}
+.project h3 a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.stack{margin-top:10px;color:var(--soft);font-size:1rem}
+.next{margin-top:12px;color:var(--soft)}
+.more{font-size:1.3rem;margin-top:40px}
+.small{padding:0;list-style:none;margin-top:14px;display:grid;gap:10px;max-width:44em}
+
+.facts{margin-top:36px;row-gap:36px}
+.facts dt{font:700 1.25rem/1.25 var(--display)}
+.facts dt span{display:block;margin-top:6px;font:400 1rem/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--soft)}
+.facts dd ul{padding-left:1.1em}
+
+.contact{margin-top:clamp(72px,10vw,128px);background:var(--ink);color:#f1f6fb;padding-block:clamp(56px,8vw,96px)}
+.mail{display:inline-block;margin-top:20px;font-size:clamp(1.2rem,3.4vw,2rem);overflow-wrap:anywhere}
+.links{margin-top:20px;display:flex;gap:24px}
+.contact :focus-visible{outline-color:#fff}
+
+@media (max-width:760px){
+  .panel,.project,.facts{grid-template-columns:minmax(0,1fr)}
+  .facts{row-gap:10px}
+  .facts dd{margin-bottom:26px}
+  .track{height:210px}
+  .end{width:7.4em;font-size:1rem}
+  .say{min-height:4.8em}
+  .top nav{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
